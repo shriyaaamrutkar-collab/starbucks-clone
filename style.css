@@ -1,0 +1,372 @@
+/* ============================================
+   1. RESET + VARIABLES
+   Keeping colors/fonts as variables makes them
+   easy to reuse and change in one place.
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green-dark: #00754A;   /* Starbucks primary green */
+  --green-darker: #1E3932; /* deep green for footer */
+  --cream: #F7F5F0;        /* light background */
+  --ink: #242221;          /* near-black text */
+  --white: #ffffff;
+  --font-body: 'Nunito Sans', sans-serif;
+  --font-heading: 'Lora', serif;
+  --radius: 14px;
+  --max-width: 1200px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
+
+/* ============================================
+   2. NAVBAR
+   ============================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid #eee;
+}
+
+.navbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo-circle {
+  width: 40px;
+  height: 40px;
+  background: var(--green-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn-join {
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: background 0.2s ease;
+}
+
+.btn-join:hover {
+  background: var(--green-darker);
+}
+
+/* hamburger hidden on desktop, shown on mobile via media query below */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+/* ============================================
+   3. HERO
+   ============================================ */
+.hero {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-darker));
+  padding: 90px 24px;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-text h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-bottom: 28px;
+}
+
+.btn-cta {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green-darker);
+  font-weight: 800;
+  padding: 14px 32px;
+  border-radius: 30px;
+  transition: transform 0.2s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   4. PROMO CAROUSEL
+   ============================================ */
+.promos {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.promos h2 {
+  font-size: 1.8rem;
+  margin-bottom: 28px;
+}
+
+.carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  /* hide default scrollbar, buttons/dots handle navigation */
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.promo-card {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.promo-image {
+  height: 130px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grad-1 { background: linear-gradient(135deg,#00754A,#4CA37B); }
+.grad-2 { background: linear-gradient(135deg,#1E3932,#4CA37B); }
+.grad-3 { background: linear-gradient(135deg,#6B3F2A,#B5825A); }
+.grad-4 { background: linear-gradient(135deg,#C0392B,#E67E22); }
+.grad-5 { background: linear-gradient(135deg,#00754A,#1E3932); }
+
+.promo-card h3 {
+  font-size: 1.05rem;
+}
+
+.promo-card p {
+  font-size: 0.88rem;
+  color: #555;
+  flex-grow: 1;
+}
+
+.promo-link {
+  font-weight: 700;
+  color: var(--green-dark);
+  font-size: 0.9rem;
+}
+
+.carousel-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.carousel-btn:hover {
+  background: var(--cream);
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.carousel-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  border: none;
+}
+
+.carousel-dots .dot.active {
+  background: var(--green-dark);
+}
+
+/* ============================================
+   5. FOOTER
+   ============================================ */
+.footer {
+  background: var(--green-darker);
+  color: var(--white);
+  padding: 60px 24px 30px;
+}
+
+.footer-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-body);
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  font-size: 0.85rem;
+  color: #cfd8d3;
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.footer-social {
+  max-width: var(--max-width);
+  margin: 40px auto 0;
+  display: flex;
+  gap: 16px;
+}
+
+.footer-social a {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.footer-bottom {
+  max-width: var(--max-width);
+  margin: 30px auto 0;
+  border-top: 1px solid #ffffff30;
+  padding-top: 20px;
+  font-size: 0.78rem;
+  color: #cfd8d3;
+}
+
+/* ============================================
+   6. RESPONSIVE — TABLET (<= 900px)
+   ============================================ */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================
+   7. RESPONSIVE — MOBILE (<= 720px)
+   ============================================ */
+@media (max-width: 720px) {
+  .nav-links,
+  .link-store,
+  .link-signin {
+    display: none;
+  }
+
+  /* when JS adds "open" class, show links as a dropdown */
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 20px 24px;
+    gap: 18px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero {
+    padding: 60px 20px;
+  }
+
+  .promo-card {
+    flex: 0 0 220px;
+  }
+}
