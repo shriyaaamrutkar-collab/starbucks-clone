@@ -1,8 +1,4 @@
-/* ============================================
-   1. RESET + VARIABLES
-   Keeping colors/fonts as variables makes them
-   easy to reuse and change in one place.
-   ============================================ */
+
 * {
   margin: 0;
   padding: 0;
@@ -10,10 +6,10 @@
 }
 
 :root {
-  --green-dark: #00754A;   /* Starbucks primary green */
-  --green-darker: #1E3932; /* deep green for footer */
-  --cream: #F7F5F0;        /* light background */
-  --ink: #242221;          /* near-black text */
+  --green-dark: #00754A;   
+  --green-darker: #1E3932; 
+  --cream: #F7F5F0;        
+  --ink: #242221;          
   --white: #ffffff;
   --font-body: 'Nunito Sans', sans-serif;
   --font-heading: 'Lora', serif;
@@ -46,9 +42,7 @@ h1, h2, h3 {
   font-family: var(--font-heading);
 }
 
-/* ============================================
-   2. NAVBAR
-   ============================================ */
+
 .navbar {
   position: sticky;
   top: 0;
@@ -104,7 +98,7 @@ h1, h2, h3 {
   background: var(--green-darker);
 }
 
-/* hamburger hidden on desktop, shown on mobile via media query below */
+
 .hamburger {
   display: none;
   flex-direction: column;
@@ -122,9 +116,7 @@ h1, h2, h3 {
   border-radius: 2px;
 }
 
-/* ============================================
-   3. HERO
-   ============================================ */
+
 .hero {
   background: linear-gradient(135deg, var(--green-dark), var(--green-darker));
   padding: 90px 24px;
@@ -151,9 +143,7 @@ h1, h2, h3 {
   transform: translateY(-2px);
 }
 
-/* ============================================
-   4. PROMO CAROUSEL
-   ============================================ */
+
 .promos {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -179,7 +169,6 @@ h1, h2, h3 {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding-bottom: 8px;
-  /* hide default scrollbar, buttons/dots handle navigation */
   scrollbar-width: none;
 }
 .carousel-track::-webkit-scrollbar {
@@ -262,9 +251,7 @@ h1, h2, h3 {
   background: var(--green-dark);
 }
 
-/* ============================================
-   5. FOOTER
-   ============================================ */
+
 .footer {
   background: var(--green-darker);
   color: var(--white);
@@ -325,18 +312,14 @@ h1, h2, h3 {
   color: #cfd8d3;
 }
 
-/* ============================================
-   6. RESPONSIVE — TABLET (<= 900px)
-   ============================================ */
+
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ============================================
-   7. RESPONSIVE — MOBILE (<= 720px)
-   ============================================ */
+
 @media (max-width: 720px) {
   .nav-links,
   .link-store,
@@ -344,7 +327,6 @@ h1, h2, h3 {
     display: none;
   }
 
-  /* when JS adds "open" class, show links as a dropdown */
   .nav-links.open {
     display: flex;
     flex-direction: column;
